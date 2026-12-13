@@ -2,13 +2,13 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { RegExpParser, visitRegExpAST } from '@eslint-community/regexpp'
 import { directory, outputs, serialize, spec } from './generate-textmate.mjs'
+import { lines } from './stress-inputs.mjs'
 import onig from './oniguruma.mjs'
 
 const parser = new RegExpParser()
 let count = 0
 function check(pattern) {
   const regex = new RegExp(pattern, 'u')
-  onig.createOnigScanner([pattern]).dispose()
   // Keep repetition over single characters. Grouped alternatives may only
   // be optional, never looped. Disallow backreferences and nested loops.
   visitRegExpAST(parser.parseLiteral(regex.toString()), {
@@ -19,6 +19,17 @@ function check(pattern) {
       }
     }
   })
+  const scanner = onig.createOnigScanner([pattern])
+  try {
+    for (const line of lines) {
+      const start = performance.now()
+      regex.test(line)
+      scanner.findNextMatchSync(line, 0)
+      assert(performance.now() - start < 1000, 'Slow regular expression ' + pattern)
+    }
+  } finally {
+    scanner.dispose()
+  }
   count++
 }
 
