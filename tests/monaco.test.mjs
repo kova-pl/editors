@@ -50,6 +50,17 @@ test('Monarch compiles and covers every shared fixture span', () => {
   assert.equal(tokenize('f"{f"{x\nlet').at(-1).type, 'keyword.declaration')
 })
 
+test('Monarch tracks nested block comments across lines without exhausting its stack', () => {
+  for (const depth of [150, 256, 300]) {
+    const tracked = Math.min(depth, 256)
+    const doc = '/*'.repeat(depth) + '\n' + '*/'.repeat(tracked - 1) + 'still inside*/let'
+    const spans = tokenize(doc)
+    assert.deepEqual(spans.map(span => span.type), ['comment.block', 'comment.block', 'keyword.declaration'])
+    assert.equal(spans.at(-1).from, doc.length - 3)
+    assert.equal(tokenize('/*'.repeat(depth) + '*/'.repeat(depth) + ' let').at(-1).type, 'keyword.declaration')
+  }
+})
+
 test('SSR imports and repeated registration configure one provider', () => {
   assert.equal(typeof window, 'undefined')
   assert.equal(createRequire(import.meta.url)('@kova-pl/highlight/monaco').KOVA_MONACO_ID, 'kova')

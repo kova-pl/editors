@@ -31,6 +31,22 @@ export const kovaMonacoLanguageConfiguration: languages.LanguageConfiguration = 
   }
 }
 
+// Keep one stack frame for the entire comment, including nested levels.
+const maxCommentDepth = 256
+const commentState = (depth: number) => depth === 1 ? 'comment' : 'comment' + depth
+const commentStates: languages.IMonarchLanguage['tokenizer'] = {}
+// Consume adjacent excess closers together so their boundary cannot reopen /*.
+const outerClose = new RegExp('(?:' + p.blockClose.source + ')+')
+for (let depth = 1; depth <= maxCommentDepth; depth++) {
+  const enter = { token: 'comment.block', switchTo: commentState(depth + 1) }
+  const leave = { token: 'comment.block', switchTo: commentState(depth - 1) }
+  commentStates[commentState(depth)] = [
+    [p.blockOpen, depth === maxCommentDepth ? 'comment.block' : enter],
+    depth === 1 ? [outerClose, 'comment.block', '@pop'] : [p.blockClose, leave],
+    [/[^*/]+|[*/]/, 'comment.block']
+  ]
+}
+
 // A physical newline ends all unfinished strings and expressions. Only
 // block comments consume newlines without returning to the root.
 const recover: languages.IMonarchLanguageRule = [/\n/, '', '@popall']
@@ -68,11 +84,7 @@ export const kovaMonarchLanguage: languages.IMonarchLanguage = {
       [p.bracket, 'delimiter.bracket'],
       [p.separator, 'delimiter']
     ],
-    comment: [
-      [p.blockOpen, 'comment.block', '@push'],
-      [p.blockClose, 'comment.block', '@pop'],
-      [/[^*/]+|[*/]/, 'comment.block']
-    ],
+    ...commentStates,
     string: [
       recover,
       [p.escape, 'string.escape'],

@@ -29,3 +29,9 @@ supports one additional brace pair at a time inside a hole (for example a
 record literal) and two levels of formatted string styling. Deeper nesting
 or quotes in complex nested expressions may end a region early. Strings
 recover at newline. Function tokens also carry the identifier alias.
+
+### Monaco
+
+Monarch tracks up to 256 block comment levels, including the outer comment,
+in one stack frame. At level 256 further openers count as comment text.
+The next closer leaves level 256, and adjacent excess closers at the outer boundary are consumed together. Other excess closers can appear as code.
