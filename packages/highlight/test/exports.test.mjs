@@ -23,3 +23,15 @@ for (const [mode, load] of [['ESM', path => import(path)], ['CommonJS', require]
     registry.dispose()
   })
 }
+
+test('Tree-sitter entry points resolve their own packaged WASM', async () => {
+  for (const api of [await import('@kova-pl/highlight/tree-sitter'), require('@kova-pl/highlight/tree-sitter')]) {
+    const editor = await api.createKovaTreeSitterHighlighter()
+    try {
+      assert.equal(editor.parse('let value = 42').rootNode.hasError, false)
+      assert.equal(editor.highlightRanges().at(-1).category, 'number')
+    } finally {
+      editor.dispose()
+    }
+  }
+})

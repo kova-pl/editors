@@ -43,3 +43,14 @@ const tokenizer: languages.IMonarchLanguage = monaco.kovaMonarchLanguage
 const support: LanguageSupport = cm.kova()
 import cmCommon = require('@codemirror/language')
 const commonSupport: cmCommon.LanguageSupport = stream.kova()
+
+import { createKovaTreeSitterHighlighter, type KovaHighlightRange } from '@kova-pl/highlight/tree-sitter'
+import trees = require('@kova-pl/highlight/tree-sitter')
+
+const options: trees.KovaTreeSitterOptions = { wasmUrl: new Uint8Array() }
+async function checkTreeSitterTypes() {
+  const highlighter = await createKovaTreeSitterHighlighter(options)
+  highlighter.parse('let x = 1')
+  const ranges: KovaHighlightRange[] = highlighter.highlightRanges()
+  highlighter.dispose()
+}

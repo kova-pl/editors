@@ -16,7 +16,9 @@
     "@codemirror/language": "^6.10.0",
     "@codemirror/state": "^6.5.0",
     "@lezer/highlight": "^1.2.1",
-    "monaco-editor": "^0.55.1"
+    "monaco-editor": "^0.55.1",
+    "web-tree-sitter": "0.26.10",
+    "@types/emscripten": "1.41.6"
   },
   "files": [
     "dist",
@@ -103,10 +105,18 @@
         "types": "./dist/codemirror/index.d.cts",
         "default": "./dist/codemirror/index.cjs"
       }
+    },
+    "./tree-sitter/kova.wasm": "./dist/tree-sitter/kova.wasm",
+    "./tree-sitter/highlights.scm": "./dist/tree-sitter/highlights.scm",
+    "./tree-sitter/metadata.json": "./dist/tree-sitter/metadata.json",
+    "./tree-sitter": {
+      "types": "./dist/tree-sitter/index.d.ts",
+      "import": "./dist/tree-sitter/index.js",
+      "require": "./dist/tree-sitter/index.cjs"
     }
   },
   "scripts": {
-    "build": "node prepare-spec.mjs && tsup src/index.ts src/spec.ts src/textmate.ts src/shiki/index.ts src/prism/index.ts src/highlightjs/index.ts src/monaco/index.ts src/codemirror/index.ts --format esm,cjs --dts --clean"
+    "build": "node prepare-spec.mjs && node tree-sitter-assets.mjs && tsup src/tree-sitter/index.ts --shims src/index.ts src/spec.ts src/textmate.ts src/shiki/index.ts src/prism/index.ts src/highlightjs/index.ts src/monaco/index.ts src/codemirror/index.ts --format esm,cjs --dts --clean && node tree-sitter-assets.mjs --copy"
   },
   "peerDependencies": {
     "shiki": "^3.0.0",
@@ -116,7 +126,9 @@
     "@codemirror/language": "^6.10.0",
     "@codemirror/state": "^6.5.0",
     "@lezer/highlight": "^1.2.1",
-    "monaco-editor": ">=0.52.0 <1"
+    "monaco-editor": ">=0.52.0 <1",
+    "web-tree-sitter": "0.26.10",
+    "@types/emscripten": "^1.41.6"
   },
   "peerDependenciesMeta": {
     "shiki": {
@@ -141,6 +153,12 @@
       "optional": true
     },
     "monaco-editor": {
+      "optional": true
+    },
+    "web-tree-sitter": {
+      "optional": true
+    },
+    "@types/emscripten": {
       "optional": true
     }
   }

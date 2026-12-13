@@ -1,0 +1,13 @@
+{
+  "version": "0.5.0",
+  "abi": 15,
+  "sha256": "946475ad4fb9d0e89cf5ae4fa9575db3ca044495829ba82060a4db24d3bfa823",
+  "sources": {
+    "grammar.js": "661c34d4adfe2fdb6793cca3bef64db86c51bb8d169d5322b410e640512757b2",
+    "../grammar/spec.json": "9c0cbbc305acd69c3e4d4ee62380782aa35738f1902ce8ff8a4c1553f75ea4e9",
+    "src/parser.c": "74d023006f5012d939bae676b77bc0c4d8457df3c0113ab225116a9eb83b7826",
+    "src/scanner.c": "dc02b87c3fa6a59330fe7b1898a8ec83be68a2a5d84384f49c0ecca2f009efbf",
+    "src/tree_sitter/parser.h": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2",
+    "queries/highlights.scm": "23fab2aaf4ac8c1a8bc6debaf8e252906e3fe7cf1a137a25cbecf92142bfe3eb"
+  }
+}

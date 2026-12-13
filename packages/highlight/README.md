@@ -1,6 +1,6 @@
 # @kova-pl/highlight
 
-Use ESM imports or CommonJS require with any of the three entry points.
+Use ESM imports or CommonJS require with any entry point.
 Run `pnpm run build` in the workspace before local consumption.
 
 - `@kova-pl/highlight` exports language metadata and the shared contract.
@@ -8,6 +8,13 @@ Run `pnpm run build` in the workspace before local consumption.
   and types including `KovaSpec`, `KeywordGroup` and `TokenCategory`.
 - `@kova-pl/highlight/textmate` exports `grammar`, `languageConfiguration`
   and a loader factory. Bring your own TextMate engine and Oniguruma setup.
+- `@kova-pl/highlight/shiki`, `/prism` and `/highlightjs` provide adapters
+  for Shiki, Prism and highlight.js.
+- `@kova-pl/highlight/monaco` and `/codemirror` support Monaco and CodeMirror 6.
+- `@kova-pl/highlight/tree-sitter` exports lazy WASM loading, incremental
+  highlighting and UTF-8/UTF-16 conversion. Install the optional peer
+  `web-tree-sitter@0.26.10` for this entry point. TypeScript users also need
+  `@types/emscripten` for the runtime declarations.
 
 ```js
 import textmate from 'vscode-textmate'
@@ -23,8 +30,9 @@ export function loadKova(onigLib) {
 }
 ```
 
-The callback returns null for other scopes. The package bundles its JSON
-assets and has no runtime dependencies. Adapter directories are reserved
-for future work and have no public exports yet.
+The callback returns null for other scopes. For structured highlights see
+the [Node, browser and CSP examples](../../examples/tree-sitter/README.md).
+The Tree-sitter entry point ships the Kova grammar WASM, highlights.scm
+and metadata.json as individual asset exports.
 
 Licensed under Apache-2.0 OR MIT.

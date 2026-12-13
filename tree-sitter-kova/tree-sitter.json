@@ -1,0 +1,20 @@
+{
+  "grammars": [
+    {
+      "name": "kova",
+      "camelcase": "Kova",
+      "scope": "source.kova",
+      "path": ".",
+      "file-types": [
+        "kova",
+        "mod.kova"
+      ],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.5.0",
+    "license": "Apache-2.0 OR MIT"
+  }
+}
