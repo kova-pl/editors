@@ -1,0 +1,10 @@
+{
+  "name": "tree-sitter-kova",
+  "version": "0.5.0",
+  "license": "Apache-2.0 OR MIT",
+  "private": true,
+  "scripts": {
+    "generate": "tree-sitter generate --abi 15",
+    "test": "tree-sitter test"
+  }
+}

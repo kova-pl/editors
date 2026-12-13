@@ -12,7 +12,9 @@
   },
   "devDependencies": {
     "@eslint-community/regexpp": "^4.12.1",
+    "tree-sitter-cli": "0.26.10",
     "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.2.0"
+    "vscode-textmate": "^9.2.0",
+    "web-tree-sitter": "0.26.10"
   }
 }

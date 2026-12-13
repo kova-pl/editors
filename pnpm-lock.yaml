@@ -11,12 +11,18 @@ importers:
       '@eslint-community/regexpp':
         specifier: ^4.12.1
         version: 4.12.4
+      tree-sitter-cli:
+        specifier: 0.26.10
+        version: 0.26.10
       vscode-oniguruma:
         specifier: ^2.0.1
         version: 2.0.1
       vscode-textmate:
         specifier: ^9.2.0
         version: 9.4.1
+      web-tree-sitter:
+        specifier: 0.26.10
+        version: 0.26.10
 
   packages/highlight:
     devDependencies:
@@ -518,6 +524,11 @@ packages:
     resolution: {integrity: sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A==}
     hasBin: true
 
+  tree-sitter-cli@0.26.10:
+    resolution: {integrity: sha512-RTse32x5YWOrEtH7wos8ODt3yyB7SKgmGN70jC7R+WcnDA64vrpYU98+LnwrwdXMlxgr0LGQdezZz85DN8Wv0w==}
+    engines: {node: '>=12.0.0'}
+    hasBin: true
+
   ts-interface-checker@0.1.13:
     resolution: {integrity: sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==}
 
@@ -553,6 +564,9 @@ packages:
 
   vscode-textmate@9.4.1:
     resolution: {integrity: sha512-E783VjU3LhOf9CPCZno+lL/zLtLJzFCBaCXobHiOW1Z6PdWeW0RQy3StXtuEUWyklSbXj2e623EOe7utDmQGOg==}
+
+  web-tree-sitter@0.26.10:
+    resolution: {integrity: sha512-vengBGYS7FpAerkR3o04oBL4L8MkVmjawK50AFBu7v0HZBkmF9ZavPGKoXLSSmRhp7T/YgsJ7joAS3yAxHPEqQ==}
 
 snapshots:
 
@@ -909,6 +923,8 @@ snapshots:
 
   tree-kill@1.2.2: {}
 
+  tree-sitter-cli@0.26.10: {}
+
   ts-interface-checker@0.1.13: {}
 
   tsup@8.5.1(typescript@5.9.3):
@@ -945,3 +961,5 @@ snapshots:
   vscode-oniguruma@2.0.1: {}
 
   vscode-textmate@9.4.1: {}
+
+  web-tree-sitter@0.26.10: {}
