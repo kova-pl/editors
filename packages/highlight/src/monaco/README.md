@@ -1,3 +1,3 @@
-# monaco
+# Monaco
 
-Reserved for the Kova monaco integration. Follow the shared contract in the repository root under `grammar/`.
+See the [browser integrations and optional TextMate bridge](../../../../examples/monaco/README.md).

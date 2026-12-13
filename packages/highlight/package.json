@@ -47,10 +47,20 @@
         "types": "./dist/textmate.d.cts",
         "default": "./dist/textmate.cjs"
       }
+    },
+    "./monaco": {
+      "import": {
+        "types": "./dist/monaco/index.d.ts",
+        "default": "./dist/monaco/index.js"
+      },
+      "require": {
+        "types": "./dist/monaco/index.d.cts",
+        "default": "./dist/monaco/index.cjs"
+      }
     }
   },
   "scripts": {
-    "build": "node prepare-spec.mjs && tsup src/index.ts src/spec.ts src/textmate.ts --format esm,cjs --dts --clean"
+    "build": "node prepare-spec.mjs && tsup src/index.ts src/spec.ts src/textmate.ts src/monaco/index.ts --format esm,cjs --dts --clean"
   },
   "peerDependencies": {
     "@codemirror/lang-markdown": "^6.3.0",
