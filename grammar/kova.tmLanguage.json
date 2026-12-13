@@ -1,0 +1,238 @@
+{
+  "name": "Kova",
+  "scopeName": "source.kova",
+  "fileTypes": [
+    "kova",
+    "mod.kova"
+  ],
+  "patterns": [
+    {
+      "include": "#doc"
+    },
+    {
+      "include": "#line"
+    },
+    {
+      "include": "#block"
+    },
+    {
+      "include": "#annotation"
+    },
+    {
+      "include": "#customAnnotation"
+    },
+    {
+      "include": "#formatted"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#char"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#control"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#ownership"
+    },
+    {
+      "include": "#primitive"
+    },
+    {
+      "include": "#literal"
+    },
+    {
+      "include": "#contextual"
+    },
+    {
+      "include": "#type"
+    },
+    {
+      "include": "#identifier"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#bracket"
+    },
+    {
+      "include": "#separator"
+    }
+  ],
+  "repository": {
+    "doc": {
+      "name": "comment.line.documentation.kova",
+      "match": "(?:///|//!).*"
+    },
+    "line": {
+      "name": "comment.line.double-slash.kova",
+      "match": "//.*"
+    },
+    "block": {
+      "name": "comment.block.kova",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [
+        {
+          "include": "#block"
+        }
+      ]
+    },
+    "annotation": {
+      "name": "support.function.annotation.kova",
+      "match": "@(?:allow|annotation|cfg|deny|deprecated|derive|expect|export|hot|io|json|must_use|no_alloc|no_suspend|pure|repr|test|unique)\\b"
+    },
+    "customAnnotation": {
+      "name": "entity.name.tag.annotation.kova",
+      "match": "@[A-Za-z_][A-Za-z0-9_]*"
+    },
+    "escape": {
+      "name": "constant.character.escape.kova",
+      "match": "(?:\\\\n|\\\\r|\\\\t|\\\\0|\\\\\"|\\\\'|\\\\\\\\)|\\\\x[0-9a-fA-F]{2}|\\\\u\\{[0-9a-fA-F]+\\}"
+    },
+    "formatted": {
+      "name": "string.quoted.double.interpolated.kova",
+      "begin": "\\bf\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "name": "constant.character.escape.kova",
+          "match": "(?:\\{\\{|\\}\\})"
+        },
+        {
+          "include": "#interpolation"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.kova",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "include": "#escape"
+        }
+      ]
+    },
+    "char": {
+      "name": "string.quoted.single.kova",
+      "match": "'(?:[^'\\\\\\r\\n]|(?:\\\\n|\\\\r|\\\\t|\\\\0|\\\\\"|\\\\'|\\\\\\\\))'"
+    },
+    "number": {
+      "name": "constant.numeric.kova",
+      "match": "\\b(?:[0-9][0-9_]*(?:\\.[0-9][0-9_]*(?:[eE][+-]?[0-9][0-9_]*)?|[eE][+-]?[0-9][0-9_]*)(?:f(?:32|64))?|(?:0[xX][0-9a-fA-F][0-9a-fA-F_]*|0[bB][01][01_]*|0[oO][0-7][0-7_]*|[0-9][0-9_]*)(?:[iu](?:8|16|32|64|128|size)|f(?:32|64))?)\\b"
+    },
+    "primitive": {
+      "name": "storage.type.primitive.kova",
+      "match": "\\b(?:i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64|bool|char|void|String)\\b"
+    },
+    "type": {
+      "name": "entity.name.type.kova",
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+    },
+    "identifier": {
+      "name": "variable.other.kova",
+      "match": "[A-Za-z_][A-Za-z0-9_]*"
+    },
+    "operator": {
+      "name": "keyword.operator.kova",
+      "match": "(?:\\.\\.=|<<=|>>=|->|=>|::|\\.\\.|\\?\\.|\\?\\?|&&|\\|\\||==|!=|<=|>=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|<<|>>|\\?|!|=|\\+|-|\\*|/|%|&|\\||\\^|~|<|>)"
+    },
+    "bracket": {
+      "name": "punctuation.section.kova",
+      "match": "(?:\\{|\\}|\\[|\\]|\\(|\\))"
+    },
+    "separator": {
+      "name": "punctuation.separator.kova",
+      "match": "(?::|,|;|\\.)"
+    },
+    "control": {
+      "name": "keyword.control.kova",
+      "match": "\\b(?:if|else|match|select|for|in|while|break|continue|return|defer|errdefer|with|catch)\\b"
+    },
+    "declaration": {
+      "name": "storage.modifier.kova",
+      "match": "\\b(?:package|import|pub|struct|enum|trait|impl|fn|type|comptime|let|const|extern|unsafe|dyn|context|as)\\b"
+    },
+    "ownership": {
+      "name": "storage.modifier.ownership.kova",
+      "match": "\\b(?:mut|move|ref|frozen|own|new)\\b"
+    },
+    "literal": {
+      "name": "constant.language.kova",
+      "match": "\\b(?:true|false|void)\\b"
+    },
+    "contextual": {
+      "name": "support.constant.kova",
+      "match": "\\b(?:self|Self|builtin|Some|None|Ok|Err)\\b"
+    },
+    "group0": {
+      "begin": "\\{",
+      "end": "\\}|$",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "group1": {
+      "begin": "\\[",
+      "end": "\\]|$",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "group2": {
+      "begin": "\\(",
+      "end": "\\)|$",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#group0"
+        },
+        {
+          "include": "#group1"
+        },
+        {
+          "include": "#group2"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "interpolation": {
+      "name": "meta.interpolation.kova",
+      "begin": "\\{",
+      "end": "\\}|$",
+      "patterns": [
+        {
+          "name": "constant.other.format.kova",
+          "match": ":(?:[?xX]|\\.[0-9]+f)(?=\\})"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    }
+  }
+}
