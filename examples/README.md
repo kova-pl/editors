@@ -1,3 +1,6 @@
-# examples
+# Browser editor integrations
 
-Reserved for the Kova examples integration. Follow the shared contract in the repository root under `grammar/`.
+Both examples include vanilla JavaScript, React, Vue and Svelte.
+
+- [Monaco](monaco/README.md) covers Monarch registration and an optional TextMate bridge.
+- [CodeMirror 6](codemirror/README.md) covers standalone editing, theme switching and Markdown fences.

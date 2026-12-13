@@ -13,7 +13,7 @@ const loader: (scope: string) => Promise<string | null> = createTextMateLoader(j
 
 import { kovaShikiLanguage } from '@kova-pl/highlight/shiki'
 import shiki = require('@kova-pl/highlight/shiki')
-const languages: import('shiki').LanguageRegistration[] = [
+const shikiLanguages: import('shiki').LanguageRegistration[] = [
   kovaShikiLanguage, shiki.createKovaShikiLanguage({ aliases: ['keel'] })
 ]
 
@@ -28,3 +28,18 @@ import { registerKovaHighlightJs } from '@kova-pl/highlight/highlightjs'
 import highlighter = require('@kova-pl/highlight/highlightjs')
 registerKovaHighlightJs(core)
 core.registerLanguage('kova', highlighter.kovaHighlightJs)
+
+import * as monaco from '@kova-pl/highlight/monaco'
+import * as cm from '@kova-pl/highlight/codemirror'
+import monarch = require('@kova-pl/highlight/monaco')
+import stream = require('@kova-pl/highlight/codemirror')
+import type { languages } from 'monaco-editor'
+import type { LanguageSupport } from '@codemirror/language'
+
+declare const host: typeof import('monaco-editor')
+monaco.registerKovaMonaco(host)
+monarch.registerKovaMonaco(host, { monarch: false })
+const tokenizer: languages.IMonarchLanguage = monaco.kovaMonarchLanguage
+const support: LanguageSupport = cm.kova()
+import cmCommon = require('@codemirror/language')
+const commonSupport: cmCommon.LanguageSupport = stream.kova()
