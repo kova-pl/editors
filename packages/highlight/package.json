@@ -8,7 +8,9 @@
     "typescript": "^5.9.3",
     "shiki": "^3.0.0",
     "markdown-it": "^14.1.0",
-    "@types/node": "^24.0.0"
+    "@types/node": "^24.0.0",
+    "prismjs": "^1.30.0",
+    "@types/prismjs": "^1.26.5"
   },
   "files": [
     "dist",
@@ -55,16 +57,30 @@
         "types": "./dist/shiki/index.d.cts",
         "default": "./dist/shiki/index.cjs"
       }
+    },
+    "./prism": {
+      "import": {
+        "types": "./dist/prism/index.d.ts",
+        "default": "./dist/prism/index.js"
+      },
+      "require": {
+        "types": "./dist/prism/index.d.cts",
+        "default": "./dist/prism/index.cjs"
+      }
     }
   },
   "scripts": {
-    "build": "node prepare-spec.mjs && tsup src/index.ts src/spec.ts src/textmate.ts src/shiki/index.ts --format esm,cjs --dts --clean"
+    "build": "node prepare-spec.mjs && tsup src/index.ts src/spec.ts src/textmate.ts src/shiki/index.ts src/prism/index.ts --format esm,cjs --dts --clean"
   },
   "peerDependencies": {
-    "shiki": "^3.0.0"
+    "shiki": "^3.0.0",
+    "prismjs": "^1.30.0"
   },
   "peerDependenciesMeta": {
     "shiki": {
+      "optional": true
+    },
+    "prismjs": {
       "optional": true
     }
   }

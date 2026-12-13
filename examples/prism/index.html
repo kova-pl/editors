@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kova with Prism</title>
+<link rel="stylesheet" href="./node_modules/prismjs/themes/prism.css">
+<pre><code class="language-kova">fn greet() { return f"Hello {name}" }</code></pre>
+<script data-manual src="./node_modules/prismjs/prism.js"></script>
+<script type="module">
+  import { registerKovaPrism } from './dist/prism/index.js'
+  registerKovaPrism(window.Prism)
+  window.Prism.highlightAll()
+</script>

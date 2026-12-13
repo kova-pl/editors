@@ -19,3 +19,13 @@ char_escape, lex_block_comment) and `docs/annotations.md`. The older
 | TextMate | Recurse for block comments and nested interpolation delimiters. Recover unfinished quotes and holes at line end. Unclosed block comments continue to EOF. Arrays and slices use separate bracket, number and type tokens. |
 | Web adapters | Map native styles to spec categories. Flat regex engines need a scanner for nested comments and holes. Document any fallback here before shipping. Preserve whitespace, line endings and Unicode. |
 | Tree-sitter | Structural nodes and error recovery may differ. Compare lexical leaves at fixture spans, independently of parse validity. |
+
+### Prism.js
+
+Prism recognizes four block comment levels including the outer comment.
+At level four another opener is ordinary text, so the next closer ends
+level four. Unclosed comments extend to EOF. The formatted string pattern
+supports one additional brace pair at a time inside a hole (for example a
+record literal) and two levels of formatted string styling. Deeper nesting
+or quotes in complex nested expressions may end a region early. Strings
+recover at newline. Function tokens also carry the identifier alias.

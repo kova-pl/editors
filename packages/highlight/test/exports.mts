@@ -16,3 +16,9 @@ import shiki = require('@kova-pl/highlight/shiki')
 const languages: import('shiki').LanguageRegistration[] = [
   kovaShikiLanguage, shiki.createKovaShikiLanguage({ aliases: ['keel'] })
 ]
+
+import Prism from 'prismjs'
+import { registerKovaPrism } from '@kova-pl/highlight/prism'
+import prism = require('@kova-pl/highlight/prism')
+registerKovaPrism(Prism)
+Prism.tokenize('fn run()', prism.kovaPrismGrammar)
