@@ -29,8 +29,10 @@ if (process.argv.includes('--copy')) {
   writeFileSync(new URL('highlights.scm', dir), highlights)
   writeFileSync(new URL('metadata.json', dir), json)
   // The runtime's public Parser.init signature references this ambient type.
-  const types = new URL('index.d.ts', dir)
-  writeFileSync(types, '/// <reference types="emscripten" />\n' + readFileSync(types, 'utf8'))
+  for (const file of ['index.d.ts', 'index.d.cts']) {
+    const types = new URL(file, dir)
+    writeFileSync(types, '/// <reference types="emscripten" />\n' + readFileSync(types, 'utf8'))
+  }
 }
 
 if (process.argv.length === 2) {

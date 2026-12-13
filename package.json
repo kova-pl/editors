@@ -8,7 +8,7 @@
     "generate": "node scripts/generate-textmate.mjs",
     "validate": "node scripts/validate-grammar.mjs",
     "build": "pnpm -r run build",
-    "test": "pnpm run test:tree-sitter && pnpm run build && pnpm --filter @kova-pl/highlight exec tsc --noEmit --strict --module nodenext --target es2022 test/exports.mts && node --test tests/*.test.mjs packages/highlight/test/*.test.mjs",
+    "test": "pnpm run test:tree-sitter && pnpm run build && pnpm --filter @kova-pl/highlight exec tsc --noEmit --strict --module nodenext --target es2022 test/exports.mts && pnpm --filter @kova-pl/highlight exec tsc --noEmit --strict --module node16 --moduleResolution node16 --target es2022 test/exports.cts && node --test tests/*.test.mjs packages/highlight/test/*.test.mjs",
     "generate:tree-sitter": "cd tree-sitter-kova && tree-sitter generate --abi 15 && tree-sitter build --wasm && node ../packages/highlight/tree-sitter-assets.mjs --record",
     "test:tree-sitter": "cd tree-sitter-kova && tree-sitter test"
   },

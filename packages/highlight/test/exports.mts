@@ -44,10 +44,9 @@ const support: LanguageSupport = cm.kova()
 import cmCommon = require('@codemirror/language')
 const commonSupport: cmCommon.LanguageSupport = stream.kova()
 
-import { createKovaTreeSitterHighlighter, type KovaHighlightRange } from '@kova-pl/highlight/tree-sitter'
-import trees = require('@kova-pl/highlight/tree-sitter')
+import { createKovaTreeSitterHighlighter, type KovaHighlightRange, type KovaTreeSitterOptions } from '@kova-pl/highlight/tree-sitter'
 
-const options: trees.KovaTreeSitterOptions = { wasmUrl: new Uint8Array() }
+const options: KovaTreeSitterOptions = { wasmUrl: new Uint8Array() }
 async function checkTreeSitterTypes() {
   const highlighter = await createKovaTreeSitterHighlighter(options)
   highlighter.parse('let x = 1')

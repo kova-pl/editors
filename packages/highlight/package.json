@@ -110,9 +110,14 @@
     "./tree-sitter/highlights.scm": "./dist/tree-sitter/highlights.scm",
     "./tree-sitter/metadata.json": "./dist/tree-sitter/metadata.json",
     "./tree-sitter": {
-      "types": "./dist/tree-sitter/index.d.ts",
-      "import": "./dist/tree-sitter/index.js",
-      "require": "./dist/tree-sitter/index.cjs"
+      "import": {
+        "types": "./dist/tree-sitter/index.d.ts",
+        "default": "./dist/tree-sitter/index.js"
+      },
+      "require": {
+        "types": "./dist/tree-sitter/index.d.cts",
+        "default": "./dist/tree-sitter/index.cjs"
+      }
     }
   },
   "scripts": {
