@@ -1,0 +1,473 @@
+==================
+Declarations and imports
+==================
+package app
+import std.collections.{Vec, Map as Table}
+pub struct Pair[T: Show + Eq] { pub a: T, b: T }
+enum State { Idle, Data(i64), Named { code: u8 } }
+trait Show { type V: Eq fn show(ref self) -> String }
+impl[T] Show for Pair[T] { fn show(mut self) -> String { return "ok" } }
+type Bytes = []u8
+const size: usize = 4
+extern "C" fn free(p: *mut u8) -> void
+---
+
+(source_file
+  (package_clause
+    (path
+      (identifier)))
+  (import_declaration
+    (path
+      (identifier)
+      (identifier))
+    (import_item
+      (identifier))
+    (import_item
+      (identifier)
+      (identifier)))
+  (declaration
+    (struct_declaration
+      (identifier)
+      (type_parameters
+        (type_parameter
+          (identifier)
+          (bounds
+            (named_type
+              (path
+                (identifier)))
+            (named_type
+              (path
+                (identifier))))))
+      (field_list
+        (field_declaration
+          (identifier)
+          (named_type
+            (path
+              (identifier))))
+        (field_declaration
+          (identifier)
+          (named_type
+            (path
+              (identifier)))))))
+  (declaration
+    (enum_declaration
+      (identifier)
+      (variant
+        (identifier))
+      (variant
+        (identifier)
+        (named_type
+          (path
+            (identifier))))
+      (variant
+        (identifier)
+        (field_list
+          (field_declaration
+            (identifier)
+            (named_type
+              (path
+                (identifier))))))))
+  (declaration
+    (trait_declaration
+      (identifier)
+      (body
+        (declaration
+          (type_declaration
+            (identifier)
+            (named_type
+              (path
+                (identifier)))))
+        (declaration
+          (function_declaration
+            (identifier)
+            (parameter
+              (identifier))
+            (return_type
+              (named_type
+                (path
+                  (identifier)))))))))
+  (declaration
+    (impl_declaration
+      (array_type
+        (identifier)
+        (named_type
+          (path
+            (identifier))))
+      (named_type
+        (path
+          (identifier))
+        (type_arguments
+          (named_type
+            (path
+              (identifier)))))
+      (body
+        (declaration
+          (function_declaration
+            (identifier)
+            (parameter
+              (identifier))
+            (return_type
+              (named_type
+                (path
+                  (identifier))))
+            (block
+              (return_statement
+                (string
+                  (string_content)))))))))
+  (declaration
+    (type_declaration
+      (identifier)
+      (array_type
+        (named_type
+          (path
+            (identifier))))))
+  (declaration
+    (binding
+      (pattern
+        (identifier))
+      (named_type
+        (path
+          (identifier)))
+      (number)))
+  (declaration
+    (function_declaration
+      (abi
+        (string
+          (string_content)))
+      (identifier)
+      (parameter
+        (identifier)
+        (pointer_type
+          (named_type
+            (path
+              (identifier)))))
+      (return_type
+        (named_type
+          (path
+            (identifier)))))))
+
+==================
+Ownership and modal types
+==================
+fn take(move self, own buf: []mut u8, obj: ref frozen dyn Show, a: [4]u32) {
+  with (mem: arena) { unsafe { use(move buf, mut a) } }
+}
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameter
+        (identifier))
+      (parameter
+        (identifier)
+        (array_type
+          (named_type
+            (path
+              (identifier)))))
+      (parameter
+        (identifier)
+        (pointer_type
+          (named_type
+            (path
+              (identifier)))))
+      (parameter
+        (identifier)
+        (array_type
+          (number)
+          (named_type
+            (path
+              (identifier)))))
+      (block
+        (with_expression
+          (arguments
+            (named_argument
+              (identifier)
+              (identifier)))
+          (block
+            (unsafe_expression
+              (block
+                (call
+                  (identifier)
+                  (arguments
+                    (unary_expression
+                      (identifier))
+                    (unary_expression
+                      (identifier))))))))))))
+
+==================
+Annotations, generics and closures
+==================
+@derive(Json)
+@expect(must_use, reason: "why")
+comptime fn transform[T: Encode, const N: usize](x: T) -> T {
+  let f = |v: T| -> T { v }
+  let g = || 3
+  return convert[T](f(x))
+}
+---
+
+(source_file
+  (declaration
+    (annotation
+      (annotation_name)
+      (arguments
+        (identifier)))
+    (annotation
+      (annotation_name)
+      (arguments
+        (identifier)
+        (named_argument
+          (identifier)
+          (string
+            (string_content)))))
+    (function_declaration
+      (identifier)
+      (type_parameters
+        (type_parameter
+          (identifier)
+          (bounds
+            (named_type
+              (path
+                (identifier)))))
+        (type_parameter
+          (identifier)
+          (bounds
+            (named_type
+              (path
+                (identifier))))))
+      (parameter
+        (identifier)
+        (named_type
+          (path
+            (identifier))))
+      (return_type
+        (named_type
+          (path
+            (identifier))))
+      (block
+        (binding
+          (pattern
+            (identifier))
+          (closure
+            (closure_parameter
+              (identifier)
+              (named_type
+                (path
+                  (identifier))))
+            (return_type
+              (named_type
+                (path
+                  (identifier))))
+            (block
+              (identifier))))
+        (binding
+          (pattern
+            (identifier))
+          (closure
+            (number)))
+        (return_statement
+          (call
+            (identifier)
+            (type_arguments
+              (named_type
+                (path
+                  (identifier))))
+            (arguments
+              (call
+                (identifier)
+                (arguments
+                  (identifier))))))))))
+
+==================
+Strings, comment delimiters and nested interpolation
+==================
+let a = "//"
+let b = "/*"
+let c = '\u{1F980}'
+let msg = f"{{{title}}} {x:.2f} {render(Point { x: 1 }):?} {format(f"{v:x}")}\n"
+---
+
+(source_file
+  (declaration
+    (binding
+      (pattern
+        (identifier))
+      (string
+        (string_content))))
+  (declaration
+    (binding
+      (pattern
+        (identifier))
+      (string
+        (string_content))))
+  (declaration
+    (binding
+      (pattern
+        (identifier))
+      (character
+        (escape))))
+  (declaration
+    (binding
+      (pattern
+        (identifier))
+      (formatted_string
+        (escaped_brace)
+        (interpolation
+          (identifier))
+        (escaped_brace)
+        (formatted_content)
+        (interpolation
+          (identifier)
+          (format_spec))
+        (formatted_content)
+        (interpolation
+          (call
+            (identifier)
+            (arguments
+              (struct_literal
+                (identifier)
+                (initializer
+                  (identifier)
+                  (number)))))
+          (format_spec))
+        (formatted_content)
+        (interpolation
+          (call
+            (identifier)
+            (arguments
+              (formatted_string
+                (interpolation
+                  (identifier)
+                  (format_spec))))))
+        (escape)))))
+
+==================
+Nested comments and numbers
+==================
+//! docs
+/// count
+/* /* nested */ end */
+let numbers = [0xAA_00u32, 0b101u8, 0o755, 1_000usize, 3.14e-2f64]
+---
+
+(source_file
+  (doc_comment)
+  (doc_comment)
+  (block_comment)
+  (declaration
+    (binding
+      (pattern
+        (identifier))
+      (array
+        (number)
+        (number)
+        (number)
+        (number)
+        (number)))))
+
+==================
+Control flow and propagation
+==================
+fn run(ch: Channel) {
+  defer close(ch)
+  errdefer cancel(ch)
+  for i in 0..=10 { if i == 2 { continue } else { break } }
+  while ready { next()? }
+  let item = select { recv(ch) => |v| { v }, canceled => 0 }
+  match item?.field ?? 0 { 0 => 1, n if n > 1 => n, _ => 2 }
+  let result = work() catch |err| { 0 }
+}
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameter
+        (identifier)
+        (named_type
+          (path
+            (identifier))))
+      (block
+        (defer_statement
+          (call
+            (identifier)
+            (arguments
+              (identifier))))
+        (defer_statement
+          (call
+            (identifier)
+            (arguments
+              (identifier))))
+        (for_statement
+          (pattern
+            (identifier))
+          (number)
+          (number)
+          (block
+            (if_expression
+              (binary_expression
+                (identifier)
+                (number))
+              (block
+                (jump_statement))
+              (block
+                (jump_statement)))))
+        (while_statement
+          (identifier)
+          (block
+            (propagation
+              (call
+                (identifier)
+                (arguments)))))
+        (binding
+          (pattern
+            (identifier))
+          (select_expression
+            (select_arm
+              (identifier)
+              (arguments
+                (identifier))
+              (closure
+                (closure_parameter
+                  (identifier))
+                (block
+                  (identifier))))
+            (select_arm
+              (identifier)
+              (number))))
+        (match_expression
+          (binary_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (number))
+          (match_arm
+            (pattern
+              (number))
+            (number))
+          (match_arm
+            (pattern
+              (identifier))
+            (binary_expression
+              (identifier)
+              (number))
+            (identifier))
+          (match_arm
+            (pattern
+              (identifier))
+            (number)))
+        (binding
+          (pattern
+            (identifier))
+          (catch_expression
+            (call
+              (identifier)
+              (arguments))
+            (closure
+              (closure_parameter
+                (identifier))
+              (block
+                (number)))))))))

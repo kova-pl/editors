@@ -1,0 +1,24 @@
+==================
+Resume after damaged declarations and interpolation
+==================
+let bad = "unterminated
+fn foo(
+@
+let partial = f"hello {x
+let recovered = 42
+/* unclosed block comment
+still inside
+---
+(source_file
+  (ERROR
+    (pattern (identifier))
+    (string_content)
+    (identifier)
+    (identifier)
+    (UNEXPECTED '\n')
+    (pattern (identifier))
+    (formatted_content)
+    (identifier))
+  (declaration
+    (binding (pattern (identifier)) (number)))
+  (block_comment))
