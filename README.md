@@ -14,7 +14,7 @@ See [compatibility](grammar/COMPATIBILITY.md) for legacy spellings.
 | vscode/ | Planned VS Code integration |
 | zed/ | Planned Zed integration |
 | fixtures/ | Shared Kova inputs and expected token categories |
-| examples/ | Reserved for integration examples |
+| examples/ | [Monaco](examples/monaco/README.md) and [CodeMirror 6](examples/codemirror/README.md) integrations |
 
 TextMate consumers load `grammar/kova.tmLanguage.json` and use
 `grammar/language-configuration.json` for editing behavior. Other engines
