@@ -2,6 +2,9 @@
 (line_comment) @comment.line
 (block_comment) @comment.block
 (annotation_name) @attribute
+(custom_annotation_name) @attribute.custom
+((identifier) @keyword.declaration (#eq? @keyword.declaration "context"))
+((identifier) @keyword.modifier (#eq? @keyword.modifier "frozen"))
 (number) @number
 (boolean) @boolean
 (character) @character
@@ -18,7 +21,7 @@
 ["package" "import" "pub" "struct" "enum" "trait" "impl" "fn" "type"
  "comptime" "let" "const" "extern" "unsafe" "dyn" "as"] @keyword.declaration
 ["mut" "move" "ref" "frozen" "own" "new"] @keyword.modifier
-["->" "=>" "..=" ".." "?." "??" "?" "&&" "||" "!" "==" "!=" "<=" ">="
+["->" "=>" "::" "..=" ".." "?." "??" "?" "&&" "||" "!" "==" "!=" "<=" ">="
  "<<=" ">>=" "+=" "-=" "*=" "/=" "%=" "&=" "|=" "^=" "=" "<<" ">>"
  "+" "-" "*" "/" "%" "&" "|" "^" "~" "<" ">"] @operator
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket

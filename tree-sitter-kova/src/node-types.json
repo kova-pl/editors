@@ -29,6 +29,10 @@
         {
           "type": "arguments",
           "named": true
+        },
+        {
+          "type": "custom_annotation_name",
+          "named": true
         }
       ]
     }
@@ -632,7 +636,7 @@
         ]
       },
       "operator": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -2489,6 +2493,10 @@
         },
         {
           "type": "arguments",
+          "named": true
+        },
+        {
+          "type": "custom_annotation_name",
           "named": true
         }
       ]
@@ -5016,6 +5024,10 @@
     "named": false
   },
   {
+    "type": "::",
+    "named": false
+  },
+  {
     "type": ";",
     "named": false
   },
@@ -5123,6 +5135,10 @@
   {
     "type": "continue",
     "named": false
+  },
+  {
+    "type": "custom_annotation_name",
+    "named": true
   },
   {
     "type": "defer",

@@ -314,7 +314,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "annotation_name"
+          "name": "_annotation_name"
         },
         {
           "type": "CHOICE",
@@ -330,7 +330,100 @@
         }
       ]
     },
+    "_annotation_name": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "annotation_name"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "custom_annotation_name"
+        }
+      ]
+    },
     "annotation_name": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "@allow"
+          },
+          {
+            "type": "STRING",
+            "value": "@annotation"
+          },
+          {
+            "type": "STRING",
+            "value": "@cfg"
+          },
+          {
+            "type": "STRING",
+            "value": "@deny"
+          },
+          {
+            "type": "STRING",
+            "value": "@deprecated"
+          },
+          {
+            "type": "STRING",
+            "value": "@derive"
+          },
+          {
+            "type": "STRING",
+            "value": "@expect"
+          },
+          {
+            "type": "STRING",
+            "value": "@export"
+          },
+          {
+            "type": "STRING",
+            "value": "@hot"
+          },
+          {
+            "type": "STRING",
+            "value": "@io"
+          },
+          {
+            "type": "STRING",
+            "value": "@json"
+          },
+          {
+            "type": "STRING",
+            "value": "@must_use"
+          },
+          {
+            "type": "STRING",
+            "value": "@no_alloc"
+          },
+          {
+            "type": "STRING",
+            "value": "@no_suspend"
+          },
+          {
+            "type": "STRING",
+            "value": "@pure"
+          },
+          {
+            "type": "STRING",
+            "value": "@repr"
+          },
+          {
+            "type": "STRING",
+            "value": "@test"
+          },
+          {
+            "type": "STRING",
+            "value": "@unique"
+          }
+        ]
+      }
+    },
+    "custom_annotation_name": {
       "type": "TOKEN",
       "content": {
         "type": "SEQ",
@@ -2990,7 +3083,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "annotation_name"
+          "name": "_annotation_name"
         },
         {
           "type": "SYMBOL",
@@ -3578,6 +3671,10 @@
               {
                 "type": "STRING",
                 "value": "?."
+              },
+              {
+                "type": "STRING",
+                "value": "::"
               }
             ]
           },
@@ -4156,6 +4253,22 @@
                     {
                       "type": "STRING",
                       "value": "-"
+                    },
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": "+"
+                        },
+                        {
+                          "type": "IMMEDIATE_TOKEN",
+                          "content": {
+                            "type": "STRING",
+                            "value": "+"
+                          }
+                        }
+                      ]
                     }
                   ]
                 }

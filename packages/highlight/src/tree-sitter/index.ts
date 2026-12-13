@@ -74,7 +74,8 @@ export function loadKovaTreeSitter(options: KovaTreeSitterOptions = {}): Promise
 
 const categories: Record<string, TokenCategory> = {
   'comment.documentation': 'doc', 'comment.line': 'line', 'comment.block': 'block',
-  attribute: 'annotation', number: 'number', boolean: 'literal', character: 'char',
+  attribute: 'annotation', 'attribute.custom': 'customAnnotation',
+  number: 'number', boolean: 'literal', character: 'char',
   string: 'string', 'string.special': 'formatted', 'string.escape': 'escape',
   'string.special.format': 'format', 'punctuation.special': 'interpolation',
   'keyword.control': 'control', 'keyword.declaration': 'declaration',

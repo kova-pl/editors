@@ -165,3 +165,17 @@ test('64 KiB near misses parse and highlight within the editor stress budget', {
     assert(performance.now() - start < 6000, source.slice(0, 16))
   }
 })
+
+test('the spec distinguishes public annotations, extensions and concatenation', async t => {
+  const { annotations } = JSON.parse(readFileSync(new URL('../grammar/spec.json', grammar)))
+  const editor = await createKovaTreeSitterHighlighter()
+  t.after(() => editor.dispose())
+  const source = annotations.map(name => '@' + name).join('\n') +
+    '\n@derive_custom fn run() { return foo::run(a ++ b) }'
+  assert.equal(editor.parse(source).rootNode.hasError, false)
+  const ranges = editor.highlightRanges()
+  const values = category => ranges.filter(r => r.category === category).map(r => source.slice(r.start, r.end))
+  assert.deepEqual(values('annotation'), annotations.map(name => '@' + name))
+  assert.deepEqual(values('customAnnotation'), ['@derive_custom'])
+  assert.deepEqual(values('operator'), ['::', '+', '+'])
+})

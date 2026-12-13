@@ -6,7 +6,7 @@ const members = item => seq('{', repeat(choice(item, ',', ';')), '}')
 const name = $ => field('name', $.identifier)
 const binary = [
   ['??'], ['||'], ['&&'], ['==', '!=', '<', '>', '<=', '>='],
-  ['|'], ['^'], ['&'], ['<<', '>>'], ['+', '-'], ['*', '/', '%'],
+  ['|'], ['^'], ['&'], ['<<', '>>'], ['+', '-', seq('+', token.immediate('+'))], ['*', '/', '%'],
 ]
 
 module.exports = grammar({
@@ -44,8 +44,10 @@ module.exports = grammar({
     declaration: $ => seq(repeat($.annotation), optional('pub'), choice(
       $.struct_declaration, $.enum_declaration, $.trait_declaration, $.impl_declaration,
       $.function_declaration, $.type_declaration, $.binding)),
-    annotation: $ => seq($.annotation_name, optional($.arguments)),
-    annotation_name: _ => token(seq('@', new RegExp(spec.identifier))),
+    annotation: $ => seq($._annotation_name, optional($.arguments)),
+    _annotation_name: $ => choice($.annotation_name, $.custom_annotation_name),
+    annotation_name: _ => token(choice(...spec.annotations.map(word => '@' + word))),
+    custom_annotation_name: _ => token(seq('@', new RegExp(spec.identifier))),
     struct_declaration: $ => seq('struct', name($), optional($.type_parameters), $.field_list),
     field_list: $ => members($.field_declaration),
     field_declaration: $ => seq(repeat($.annotation), optional('pub'), name($), ':', $._type,
@@ -117,7 +119,7 @@ module.exports = grammar({
       $.field_expression, $.propagation, $.cast, $.unary_expression, $.binary_expression,
       $.catch_expression, $.new_expression, $.unsafe_expression, $.hint),
     unsafe_expression: $ => seq('unsafe', $.block),
-    hint: $ => seq($.annotation_name, $.arguments),
+    hint: $ => seq($._annotation_name, $.arguments),
     array: $ => seq('[', optional(choice(comma($._expression), seq($._expression, ';', $._expression))), ']'),
     parenthesized_expression: $ => list('(', $._expression, ')'),
     closure: $ => prec.right(-1, seq(choice('||', seq('|', comma($.closure_parameter), '|')),
@@ -129,7 +131,7 @@ module.exports = grammar({
       optional(prec.dynamic(2, $.type_arguments)), $.arguments)),
     subscript: $ => prec.left(14, seq($._expression, '[', comma(choice($._expression,
       seq(optional($._expression), '..', optional($._expression)), $.array_type, $.pointer_type)), ']')),
-    field_expression: $ => prec.left(14, seq(optional($._expression), choice('.', '?.'),
+    field_expression: $ => prec.left(14, seq(optional($._expression), choice('.', '?.', '::'),
       field('field', choice($.identifier, $.number)))),
     propagation: $ => prec.left(14, seq($._expression, '?')),
     cast: $ => prec.left(14, seq($._expression, 'as', $._type)),
