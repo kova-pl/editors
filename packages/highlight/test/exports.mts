@@ -22,3 +22,9 @@ import { registerKovaPrism } from '@kova-pl/highlight/prism'
 import prism = require('@kova-pl/highlight/prism')
 registerKovaPrism(Prism)
 Prism.tokenize('fn run()', prism.kovaPrismGrammar)
+
+import core from 'highlight.js/lib/core'
+import { registerKovaHighlightJs } from '@kova-pl/highlight/highlightjs'
+import highlighter = require('@kova-pl/highlight/highlightjs')
+registerKovaHighlightJs(core)
+core.registerLanguage('kova', highlighter.kovaHighlightJs)
