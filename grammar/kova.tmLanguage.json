@@ -227,7 +227,7 @@
       "patterns": [
         {
           "name": "constant.other.format.kova",
-          "match": ":(?:[?xX]|\\.[0-9]+f)(?=\\})"
+          "match": ":(?:[?]|[0-9]*[xX]|\\.[0-9]+f)(?=\\})"
         },
         {
           "include": "#expression"

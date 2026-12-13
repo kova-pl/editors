@@ -4610,7 +4610,7 @@
     },
     "format_spec": {
       "type": "PATTERN",
-      "value": ":(?:[?xX]|\\.[0-9]+f)"
+      "value": ":(?:[?]|[0-9]*[xX]|\\.[0-9]+f)"
     }
   },
   "extras": [

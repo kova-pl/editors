@@ -32,7 +32,7 @@
     "prefix": "f",
     "escapedBraces": ["{{", "}}"],
     "interpolation": ["{", "}"],
-    "format": ":(?:[?xX]|\\.[0-9]+f)",
+    "format": ":(?:[?]|[0-9]*[xX]|\\.[0-9]+f)",
     "escapes": ["\\n", "\\r", "\\t", "\\0", "\\\"", "\\'", "\\\\"],
     "hexEscape": "\\\\x[0-9a-fA-F]{2}",
     "unicodeEscape": "\\\\u\\{[0-9a-fA-F]+\\}"

@@ -123,7 +123,14 @@
         [12,20,"render_point","identifier"],
         [12,33,"Point","type"],
         [12,54,":?","format"],
-        [13,31,":.1f","format"]
+        [13,31,":.1f","format"],
+        [14,15,"Foo","type"],
+        [14,18,"::","operator"],
+        [14,20,"x","identifier"],
+        [15,15,"Foo","type"],
+        [15,18,"::","operator"],
+        [15,20,"x","identifier"],
+        [15,21,":04x","format"]
       ]
     },
     {

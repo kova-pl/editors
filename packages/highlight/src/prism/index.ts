@@ -52,7 +52,7 @@ function template(depth: number): Grammar {
         interpolation: {
           pattern: new RegExp(hole, 'gm'), greedy: true,
           inside: {
-            format: { pattern: new RegExp(strings.format + '(?=\\}$)'), alias: 'symbol' },
+            format: { pattern: new RegExp('(?<!:)' + strings.format + '(?=\\}$)'), alias: 'symbol' },
             ...(depth > 1 ? template(depth - 1) : {}),
             ...literals,
             ...words

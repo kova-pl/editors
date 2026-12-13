@@ -11,4 +11,6 @@ fn render(x: f64) {
     let text = f"{{{title}}} {x:.2f} {bits(x):x}"
     let nested = f"{render_point(Point { x: x, y: 1 }):?}"
     let inside = f"{format(f"{x:.1f}")}"
+    let a = f"{Foo::x}"
+    let b = f"{Foo::x:04x}"
 }

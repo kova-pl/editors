@@ -54,3 +54,11 @@ test('Prism 64 KiB adversarial inputs', () => {
     assert.ok(performance.now() - start < 5000, unit)
   }
 })
+
+test('Prism keeps namespace operators separate from interpolation formats', () => {
+  for (const suffix of ['', ':04x']) {
+    const html = highlight('f"{Foo::x' + suffix + '}"')
+    assert.match(html, /class="token operator">::<\/span><span class="token identifier">x<\/span>/)
+    assert.equal(html.includes('class="token format symbol"'), Boolean(suffix))
+  }
+})
