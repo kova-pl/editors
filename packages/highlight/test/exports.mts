@@ -10,3 +10,9 @@ const category: TokenCategory = 'formatted'
 const config: tm.LanguageConfiguration = languageConfiguration
 const specs: KovaSpec[] = [common.spec, contract.spec, spec]
 const loader: (scope: string) => Promise<string | null> = createTextMateLoader(json => json)
+
+import { kovaShikiLanguage } from '@kova-pl/highlight/shiki'
+import shiki = require('@kova-pl/highlight/shiki')
+const languages: import('shiki').LanguageRegistration[] = [
+  kovaShikiLanguage, shiki.createKovaShikiLanguage({ aliases: ['keel'] })
+]
