@@ -23,7 +23,8 @@
   "files": [
     "dist",
     "LICENSE-APACHE",
-    "LICENSE-MIT"
+    "LICENSE-MIT",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "exports": {
     ".": {

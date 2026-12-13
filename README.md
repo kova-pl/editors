@@ -34,3 +34,5 @@ and `pnpm test` to check generated files, package exports and tokenization.
 ## License
 
 Choose either [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT).
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for Tree-sitter attribution and license terms.

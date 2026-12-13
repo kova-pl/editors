@@ -15,3 +15,5 @@ From the root, `pnpm run generate:tree-sitter` regenerates the ABI 15 parser,
 builds its WASM side module with the pinned CLI (WASI SDK) and records SHA-256
 hashes in wasm.json. Commit these together. The highlight package checks the
 hashes and copies the assets during ordinary builds without requiring a WASI SDK.
+
+See [third-party notices](../THIRD_PARTY_NOTICES.md) for the Tree-sitter headers and generated parser runtime.
