@@ -29,13 +29,13 @@
   "strings": {
     "quote": "\"",
     "char": "'",
+    "escapes": ["\\n", "\\r", "\\t", "\\0", "\\\"", "\\'", "\\\\"],
+    "hexEscape": "\\\\x[0-9a-fA-F]{2}",
+    "unicodeEscape": "\\\\u\\{[0-9a-fA-F]+\\}",
     "prefix": "f",
     "escapedBraces": ["{{", "}}"],
     "interpolation": ["{", "}"],
-    "format": ":(?:[?]|[0-9]*[xX]|\\.[0-9]+f)",
-    "escapes": ["\\n", "\\r", "\\t", "\\0", "\\\"", "\\'", "\\\\"],
-    "hexEscape": "\\\\x[0-9a-fA-F]{2}",
-    "unicodeEscape": "\\\\u\\{[0-9a-fA-F]+\\}"
+    "format": ":(?:[?]|[0-9]*[xX]|\\.[0-9]+f)"
   },
   "numbers": {
     "radices": {"0[xX]": "0-9a-fA-F", "0[bB]": "01", "0[oO]": "0-7"},

@@ -13,4 +13,12 @@ fn render(x: f64) {
     let inside = f"{format(f"{x:.1f}")}"
     let a = f"{Foo::x}"
     let b = f"{Foo::x:04x}"
+    let c0 = '\x41'
+    let c1 = '\u{1F980}'
+    let c2 = '\r'
+    let c3 = '\t'
+    let c4 = '\0'
+    let c5 = '\"'
+    let c6 = '\''
+    let c7 = '\\'
 }

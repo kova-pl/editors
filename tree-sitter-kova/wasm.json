@@ -4,7 +4,7 @@
   "sha256": "a9e84acb74c21777c7f1c7345d264ca114bd481970af5ac001aa7c285fa35096",
   "sources": {
     "grammar.js": "661c34d4adfe2fdb6793cca3bef64db86c51bb8d169d5322b410e640512757b2",
-    "../grammar/spec.json": "33c4cf1bd8dbf8ed8ba5f95f906a1626c3e596e440a9b41f24504794be9ee01b",
+    "../grammar/spec.json": "be7bef6a4919f80a1d7494e07ac4c34ab9076aeb16dd08ecc4fb3d4edc56c7bf",
     "src/parser.c": "c2277f2052a31137e4eef46e44a81aab34eae2e930106a254d818904cc5fe048",
     "src/scanner.c": "dc02b87c3fa6a59330fe7b1898a8ec83be68a2a5d84384f49c0ecca2f009efbf",
     "src/tree_sitter/parser.h": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2",

@@ -1,3 +1,4 @@
+import generated from '../.generated/patterns'
 import { spec } from './spec'
 
 const { numbers: n, strings: s, comments } = spec
@@ -12,7 +13,6 @@ const bases = Object.entries(n.radices).map(([prefix, digits]) =>
   prefix + '[' + digits + '][' + digits + '_]*')
 const floating = n.decimal + '(?:\\.' + n.decimal + '(?:' + n.exponent + ')?|' + n.exponent + ')'
 const integer = '(?:' + [...bases, n.decimal].join('|') + ')'
-const escape = '(?:' + [alternatives(s.escapes), s.hexEscape, s.unicodeEscape].join('|') + ')'
 
 export const patterns = {
   doc: new RegExp(alternatives(comments.doc) + '.*'),
@@ -22,11 +22,11 @@ export const patterns = {
   annotation: new RegExp('@' + alternatives(spec.annotations) + '\\b'),
   customAnnotation: new RegExp('@' + spec.identifier),
   formatted: new RegExp(s.prefix + s.quote),
-  escape: new RegExp(escape),
+  escape: new RegExp(generated.escape),
   escapedBraces: new RegExp(alternatives(s.escapedBraces)),
   format: new RegExp(s.format + '(?=})'),
   // Match one Unicode scalar in UTF-16, even in Monarch's non-u mode.
-  char: new RegExp("'(?:" + escape + "|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF]|[^'\\\\\\r\\n\\uD800-\\uDFFF])'"),
+  char: new RegExp("'(?:" + generated.escape + "|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF]|[^'\\\\\\r\\n\\uD800-\\uDFFF])'"),
   number: new RegExp('(?:' + floating + '(?:' + n.floatSuffix + ')?|' +
     integer + '(?:' + n.integerSuffix + '|' + n.floatSuffix + ')?)\\b'),
   // Consume a malformed numeric run at once instead of retrying each suffix.

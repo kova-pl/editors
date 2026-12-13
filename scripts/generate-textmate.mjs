@@ -26,7 +26,7 @@ function numberPattern() {
 function grammar() {
   const [open, close] = comments.block.map(escape)
   const [left, right] = s.interpolation
-  const simple = choices(s.escapes)
+  const literalEscape = [choices(s.escapes), s.hexEscape, s.unicodeEscape].join('|')
   const operators = [...spec.operators].sort((a, b) => b.length - a.length)
   const repository = {
     doc: match('doc', choices(comments.doc) + '.*'),
@@ -34,12 +34,12 @@ function grammar() {
     block: region('block', open, close, comments.nested ? [include('block')] : []),
     annotation: match('annotation', '@' + choices(spec.annotations) + '\\b'),
     customAnnotation: match('customAnnotation', '@' + spec.identifier),
-    escape: match('escape', [simple, s.hexEscape, s.unicodeEscape].join('|')),
+    escape: match('escape', literalEscape),
     formatted: region('formatted', '\\b' + escape(s.prefix + s.quote), lineEnd(s.quote), [
       include('escape'), match('escape', choices(s.escapedBraces)), include('interpolation')
     ]),
     string: region('string', escape(s.quote), lineEnd(s.quote), [include('escape')]),
-    char: match('char', s.char + '(?:[^' + s.char + '\\\\\\r\\n]|' + simple + ')' + s.char),
+    char: match('char', s.char + '(?:[^' + s.char + '\\\\\\r\\n]|' + literalEscape + ')' + s.char),
     number: match('number', numberPattern()),
     primitive: match('primitive', word(choices(spec.primitiveTypes))),
     type: match('type', word('[A-Z][A-Za-z0-9_]*')),

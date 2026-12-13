@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { fixtures, load, unsafeText } from './web.mjs'
 
+const { scopes } = load('@kova-pl/highlight/spec')
 const { createHighlighter } = await import(load.resolve('shiki'))
 const MarkdownIt = load('markdown-it')
 const { kovaShikiLanguage, createKovaShikiLanguage } = load('@kova-pl/highlight/shiki')
@@ -23,9 +24,15 @@ for (const theme of themes) {
     t.after(() => highlighter.dispose())
     assert.ok(!highlighter.getLoadedLanguages().includes('keel'))
     const options = { lang: 'kova', theme, includeExplanation: true }
-    for (const { source, file } of fixtures) {
+    for (const { source, file, expected } of fixtures) {
       const { tokens } = highlighter.codeToTokens(source, options)
       assert.equal(tokens.map(line => line.map(token => token.content).join('')).join('\n'), source, file)
+      for (const [row, col, text, category] of expected) {
+        const parts = tokens[row - 1].flatMap(token => token.explanation)
+        const styled = parts.map(part => part.scopes.some(s => s.scopeName === scopes[category] + '.kova')
+          ? part.content : ' '.repeat(part.content.length)).join('')
+        assert.equal(styled.slice(col, col + text.length), text, file + ' ' + row + ' ' + category)
+      }
     }
     const { tokens } = highlighter.codeToTokens('/* outer\n/* inner */ still */ return f"{x:.2f}"', options)
     const parts = tokens[1].flatMap(token => token.explanation)
