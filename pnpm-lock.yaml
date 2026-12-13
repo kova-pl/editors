@@ -25,6 +25,10 @@ importers:
         version: 0.26.10
 
   packages/highlight:
+    dependencies:
+      '@types/emscripten':
+        specifier: 1.41.6
+        version: 1.41.6
     devDependencies:
       tsup:
         specifier: ^8.5.0
@@ -32,6 +36,9 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
+      web-tree-sitter:
+        specifier: 0.26.10
+        version: 0.26.10
 
 packages:
 
@@ -350,6 +357,9 @@ packages:
     resolution: {integrity: sha512-X7FT0rNtt+BsMBV4A3pIK2TRbyfS1LwslTz0qw7cThJ4FUQntijz4DdMpFHE+Xf3bs+L+v1wofO59bSFCNDvHA==}
     cpu: [x64]
     os: [win32]
+
+  '@types/emscripten@1.41.6':
+    resolution: {integrity: sha512-uN+9i8bFT5CUcZfyIEYDrSueACEyKGbUs5kC/72DGlZZoinh84sJfVV0i8UOJD1asdzkvLPBRrKs41kZ8MdEXg==}
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
@@ -741,6 +751,8 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.70.2':
     optional: true
+
+  '@types/emscripten@1.41.6': {}
 
   '@types/estree@1.0.11': {}
 
