@@ -1,3 +1,4 @@
-# examples
+# Examples
 
-Reserved for the Kova examples integration. Follow the shared contract in the repository root under `grammar/`.
+[Tree-sitter in Node and the browser](tree-sitter/README.md) covers incremental
+edits, Unicode ranges, local asset hosting and CSP fallback.
