@@ -1,0 +1,29 @@
+package jobs
+import queues
+
+pub struct Job { id: u64 }
+enum State { Idle, Running }
+trait Ready { fn ready(ref self) -> bool }
+impl Ready for Job {
+    fn ready(ref self) -> bool { return self.id != 0 }
+}
+type Count = i64
+const limit: Count = 8
+extern "C" fn wake(id: u64) -> void
+
+fn run(ch: Channel[Job]) -> Result[Count, Error] {
+    defer close(ch)
+    errdefer cancel(ch)
+    let mut count = 0
+    for i in 0..limit {
+        if i == 0 { continue } else { count += 1 }
+        while count > 3 { break }
+    }
+    let job = select { recv(ch) => |value| { value } }
+    match job.ready() {
+        true => { unsafe { wake(job.id) } },
+        false => { return Err(Error.Idle) },
+    }
+    return Ok(count)
+}
+fn width(comptime T: type) -> usize { return builtin.size_of(T) }

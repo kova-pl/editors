@@ -1,0 +1,14 @@
+package display
+
+fn render(x: f64) {
+    let title = "你好 🦀"
+    let code = "\x41\u{1F980}\n\r\t\0\"\'\\"
+    let crab = '🦀'
+    let newline = '\n'
+    let marker = '界'
+    let html = "<script>&\"'</script>"
+    // <script>&"'</script>
+    let text = f"{{{title}}} {x:.2f} {bits(x):x}"
+    let nested = f"{render_point(Point { x: x, y: 1 }):?}"
+    let inside = f"{format(f"{x:.1f}")}"
+}

@@ -1,0 +1,35 @@
+package codec
+
+@annotation
+@pure
+struct Label { name: String }
+@derive(Json)
+@json(rename: "entry")
+@must_use
+struct Entry[T: Encode] { value: T }
+@repr(C)
+@unique
+struct Handle { id: u64 }
+
+@allow(unused)
+@deny(unreachable)
+@expect(must_use, reason: "exercising the discard path")
+@cfg(debug)
+@deprecated("use read")
+@hot
+@io
+fn legacy[T: Encode, E](input: Option[Entry[T]]) -> Result[T, E] {
+    let item = input?.value ?? fallback()
+    check(item)?
+    return Ok(item)
+}
+
+@export("codec_version")
+@no_alloc
+@no_suspend
+fn version() -> i32 { return 5 }
+
+@test("missing value")
+fn missing() {
+    let value = legacy(None) catch |_| { 0 }
+}

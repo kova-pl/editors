@@ -1,0 +1,16 @@
+//! Numeric examples
+/// Count bytes
+fn count() -> usize {
+    // preserve suffixes
+    /* outer /* inner */ still outer */
+    let mask = 0xFF_AAu32
+    let bits = 0b1010_0101u8
+    let mode = 0o755
+    let ratio = 1_234.56e-7f64
+    let distance = 42E+5f32
+    let offset = 12isize
+    let total = 100_000usize
+    /* first
+       /* second */
+       back to first */ return total
+}

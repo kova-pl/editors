@@ -1,0 +1,15 @@
+package buffers
+
+@unique
+struct Buffer { lanes: [4]u64, bytes: []u8 }
+impl Buffer {
+    fn release(move self) { free(self.bytes) }
+    fn first(ref frozen self) -> u64 { return self.lanes[0] }
+}
+fn consume(own data: Buffer, arena: ArenaMgr) {
+    with (mem: arena) {
+        let mut total = data.first()
+        total += 1
+        data.release()
+    }
+}

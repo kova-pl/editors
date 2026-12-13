@@ -1,0 +1,7 @@
+let bad = "unterminated
+fn foo(
+@
+let partial = f"hello {x
+let recovered = 42
+/* unclosed block comment
+still inside
